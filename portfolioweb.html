@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Md Momin Hossain — CSE student, data and AI</title>
+<meta name="claude:search" content="Personal portfolio of Md Momin Hossain, a computer science and engineering student at IUBAT in Bangladesh. The hero is an interactive scatter plot where visitors add points and a regression line refits. Sections cover education, technical interests, GitHub projects, goals and contact. Has a light and dark toggle. Similar to a developer portfolio or digital notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEFF3; --panel:#F6F8FA; --ink:#12161C; --mute:#5B6573; --line:#CBD2DB; --acc:#2B47F0; --acc-ink:#fff;
+  --grid:rgba(18,22,28,.06);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1217; --panel:#151A21; --ink:#E8ECF1; --mute:#93A0B0; --line:#2A323D; --acc:#8FA5FF; --acc-ink:#0E1217; --grid:rgba(232,236,241,.05); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1217; --panel:#151A21; --ink:#E8ECF1; --mute:#93A0B0; --line:#2A323D; --acc:#8FA5FF; --acc-ink:#0E1217; --grid:rgba(232,236,241,.05); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 "Newsreader",Georgia,serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;
+  transition:background-color .3s,color .3s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+h1,h2,h3,.sans{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+header.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 24px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.logo{font:800 17px "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:20px;font:600 14px "Bricolage Grotesque",sans-serif;overflow-x:auto}
+nav a{text-decoration:none;color:var(--mute);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+#theme{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 13px "Bricolage Grotesque",sans-serif;
+  border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px;background:var(--panel)}
+#theme .knob{width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:var(--acc-ink);font-size:12px;transition:transform .25s}
+main{max-width:1060px;margin:0 auto;padding:0 24px 80px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:72px 0 56px}
+h1{font-weight:800;font-size:clamp(44px,7vw,84px);line-height:.95;letter-spacing:-.04em;margin:0 0 20px}
+.lede{max-width:34ch;color:var(--mute);margin:0 0 24px;font-size:20px}
+.cta{display:inline-block;font:600 15px "Bricolage Grotesque",sans-serif;background:var(--acc);color:var(--acc-ink);padding:11px 20px;border-radius:999px;text-decoration:none}
+.cta.alt{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.plot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+#cv{width:100%;aspect-ratio:1/1;display:block;cursor:crosshair;touch-action:manipulation}
+.plot figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 14px/1.4 "Bricolage Grotesque",sans-serif;color:var(--mute);padding:8px 4px 2px}
+.plot button{all:unset;cursor:pointer;color:var(--acc);font-weight:600}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section>h2{font-size:30px;letter-spacing:-.03em;margin:0 0 28px;font-weight:800}
+.cols{display:grid;grid-template-columns:200px 1fr;gap:32px}
+.cols>h3{margin:0;font-size:15px;color:var(--mute);font-weight:600}
+p{margin:0 0 16px;max-width:62ch}
+.path{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.path li{position:relative;margin-bottom:26px}
+.path li::before{content:"";position:absolute;left:-30px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.path li.now::before{background:var(--acc)}
+.path b{font:600 17px "Bricolage Grotesque",sans-serif;display:block}
+.path span{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 20px;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 12px;font:600 14px "Bricolage Grotesque",sans-serif}
+.repo{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .2s}
+.repo:hover{border-color:var(--acc)}
+.repo h3{margin:0 0 8px;font-size:22px}
+.repo p{color:var(--mute);margin:0}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0;margin:0;list-style:none}
+.goals li{border-left:3px solid var(--acc);padding:2px 0 2px 16px}
+.goals b{font:600 17px "Bricolage Grotesque",sans-serif;display:block}
+.goals span{color:var(--mute);font-size:16px;line-height:1.5}
+footer{padding:40px 24px calc(env(safe-area-inset-bottom,0px) + 40px);text-align:center;color:var(--mute);font:400 14px "Bricolage Grotesque",sans-serif;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:40px}
+  .cols{grid-template-columns:1fr;gap:12px}
+  nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#top">Md Momin Hossain</a>
+  <nav aria-label="Sections"><a href="#path">Path</a><a href="#focus">Focus</a><a href="#work">Work</a><a href="#goals">Goals</a><a href="#contact">Contact</a></nav>
+  <button id="theme" type="button" aria-label="Switch between light and dark mode"><span id="tl">Dark</span><span class="knob" id="tk">☾</span></button>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div>
+      <h1>Momin<br>Hossain</h1>
+      <p class="lede">CSE student at IUBAT in Bangladesh, learning to turn data into decisions and ideas into working software.</p>
+      <a class="cta" href="https://github.com/Rahat98r" target="_blank" rel="noopener">See my GitHub</a>
+      <a class="cta alt" href="#path">Read my story</a>
+    </div>
+    <figure class="plot" style="margin:0">
+      <canvas id="cv" width="640" height="640" role="img" aria-label="Scatter plot. Click to add points and the best-fit line updates."></canvas>
+      <figcaption><span id="eq">y = 0.00x + 0.00</span><span>Click the plot to add a point. <button id="reset" type="button">Reset</button></span></figcaption>
+    </figure>
+  </div>
+
+  <section id="path">
+    <h2>Where I’m coming from</h2>
+    <div class="cols">
+      <h3>Education</h3>
+      <ol class="path">
+        <li><b>HSC, 2024</b><span>Finished higher secondary and chose computer science.</span></li>
+        <li class="now"><b>B.Sc. in Computer Science and Engineering, IUBAT</b><span>Currently studying. I like mathematics and prefer learning from first principles over memorizing.</span></li>
+        <li><b>Next: study abroad</b><span>Exploring international higher education opportunities.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="focus">
+    <h2>What I’m building skill in</h2>
+    <div class="cols">
+      <h3>Data and AI</h3>
+      <div><ul class="chips"><li>Python</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Machine learning</li><li>Artificial intelligence</li></ul>
+      <p>I work through the fundamentals first, then practice on real problems. The plot above is a tiny example: a least-squares line, refit every time you add data.</p></div>
+      <h3>Tools</h3>
+      <div><ul class="chips"><li>Linux</li><li>Git and GitHub</li></ul>
+      <p>I have working knowledge of Linux and use Linux Mint as my daily system.</p></div>
+      <h3>Growing</h3>
+      <div><p>Improving my problem solving, critical thinking and English communication, and learning teamwork and leadership.</p></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Work in public</h2>
+    <a class="repo" href="https://github.com/Rahat98r" target="_blank" rel="noopener">
+      <h3>github.com/Rahat98r</h3>
+      <p>Python practice and data analysis with Pandas and NumPy, published as I go. It is where I document my learning journey and build a portfolio of practical work.</p>
+    </a>
+  </section>
+
+  <section id="goals">
+    <h2>Where I’m headed</h2>
+    <ul class="goals">
+      <li><b>Strong CSE foundations</b><span>Become a highly skilled professional in software and data.</span></li>
+      <li><b>My own startup</b><span>Build a company of my own and create something people value.</span></li>
+      <li><b>Leadership</b><span>Learn to lead a team with clarity, fairness and responsibility.</span></li>
+      <li><b>Being a good human being</b><span>Stay honest, respectful and helpful, whatever I achieve.</span></li>
+      <li><b>Study abroad</b><span>Pursue international education.</span></li>
+      <li><b>Discipline and confidence</b><span>Stay consistent, keep learning, build a financially successful career.</span></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Say hello</h2>
+    <p>The best way to reach me is by email. You can also follow my work or start a conversation on GitHub.</p>
+    <a class="cta" href="mailto:habibalrahat@gmail.com">habibalrahat@gmail.com</a>
+    <a class="cta alt" href="https://github.com/Rahat98r" target="_blank" rel="noopener">GitHub</a>
+  </section>
+</main>
+<footer>© 2026 Md Momin Hossain · Dhaka, Bangladesh</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  function label(){document.getElementById('tl').textContent=isDark()?'Light':'Dark';document.getElementById('tk').textContent=isDark()?'☀':'☾'}
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  btn.addEventListener('click',function(){
+    var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);
+    try{localStorage.setItem('theme',n)}catch(e){}
+    label();draw();
+  });
+
+  var cv=document.getElementById('cv'),c=cv.getContext('2d'),W=cv.width,pad=40,pts=[];
+  function seed(){pts=[];var r=7;for(var i=0;i<14;i++){r=(r*9301+49297)%233280;var x=.08+i*.062,n=(r/233280-.5)*.26;pts.push([x,Math.min(.95,Math.max(.05,.18+x*.7+n))])}}
+  function css(v){return getComputedStyle(root).getPropertyValue(v).trim()}
+  function fit(){var n=pts.length,sx=0,sy=0,sxy=0,sxx=0;pts.forEach(function(p){sx+=p[0];sy+=p[1];sxy+=p[0]*p[1];sxx+=p[0]*p[0]});
+    var d=n*sxx-sx*sx;if(!n||Math.abs(d)<1e-9)return null;var m=(n*sxy-sx*sy)/d;return[m,(sy-m*sx)/n]}
+  function X(x){return pad+x*(W-2*pad)}function Y(y){return W-pad-y*(W-2*pad)}
+  function draw(){
+    c.clearRect(0,0,W,W);c.lineWidth=2;c.strokeStyle=css('--line');c.beginPath();c.moveTo(pad,pad/2);c.lineTo(pad,W-pad);c.lineTo(W-pad/2,W-pad);c.stroke();
+    var f=fit();
+    if(f){c.strokeStyle=css('--acc');c.lineWidth=3;c.beginPath();c.moveTo(X(0),Y(f[1]));c.lineTo(X(1),Y(f[0]+f[1]));c.stroke();
+      document.getElementById('eq').textContent='y = '+f[0].toFixed(2)+'x '+(f[1]<0?'− ':'+ ')+Math.abs(f[1]).toFixed(2)}
+    pts.forEach(function(p){c.beginPath();c.arc(X(p[0]),Y(p[1]),7,0,6.283);c.fillStyle=css('--ink');c.fill()});
+  }
+  cv.addEventListener('click',function(e){
+    var r=cv.getBoundingClientRect(),k=W/r.width,x=((e.clientX-r.left)*k-pad)/(W-2*pad),y=(W-pad-(e.clientY-r.top)*k)/(W-2*pad);
+    if(x<0||x>1||y<0||y>1)return;pts.push([x,y]);draw();
+  });
+  document.getElementById('reset').addEventListener('click',function(){seed();draw()});
+  seed();label();
+  document.fonts&&document.fonts.ready.then(draw);draw();
+})();
+</script>
+</body>
+</html>
